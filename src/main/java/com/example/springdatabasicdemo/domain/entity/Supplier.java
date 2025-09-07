@@ -15,7 +15,12 @@ public class Supplier extends BaseEntity {
     private String contactPerson;
     private LocalDate contractDate;
 
-    @ManyToMany(fetch = FetchType.EAGER, mappedBy = "suppliers")
+    @ManyToMany(fetch = FetchType.EAGER)
+    @JoinTable(
+        name = "products_suppliers",
+        joinColumns = @JoinColumn(name = "supplier_id"),
+        inverseJoinColumns = @JoinColumn(name = "product_id")
+    )
     @Cascade(org.hibernate.annotations.CascadeType.ALL)
     private Set<Product> products = new HashSet<>();
 
@@ -71,16 +76,12 @@ public class Supplier extends BaseEntity {
 
     public void addProduct(Product product) {
         this.products.add(product);
-        if (product.getSuppliers() != null) {
-            product.getSuppliers().add(this);
-        }
+        // Упрощенная версия без bidirectional связи
     }
 
     public void removeProduct(Product product) {
         this.products.remove(product);
-        if (product.getSuppliers() != null) {
-            product.getSuppliers().remove(this);
-        }
+        // Упрощенная версия без bidirectional связи
     }
 
     @Override

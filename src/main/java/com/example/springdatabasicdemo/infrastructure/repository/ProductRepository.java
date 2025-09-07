@@ -22,19 +22,10 @@ public interface ProductRepository extends JpaRepository<Product, Integer> {
     // Поиск по категории
     List<Product> findAllByCategoryName(String categoryName);
     
-    // Поиск по диапазону цен
-    List<Product> findAllByPriceBetween(BigDecimal minPrice, BigDecimal maxPrice);
-    
-    // Поиск по поставщику
-    List<Product> findAllBySuppliersName(String supplierName);
-    
-    // Поиск по ID поставщика
-    List<Product> findAllBySuppliersId(int supplierId);
-    
     // Поиск по ID категории
     List<Product> findAllByCategoryId(int categoryId);
     
-    // Кастомный запрос для получения топ товаров по рейтингу
-    @Query(value = "SELECT p FROM Product p ORDER BY p.rating DESC")
-    List<Product> getTopProductsByRating(@Param(value = "limit") int limit);
+    // Упрощенный запрос для получения товаров по названию
+    @Query(value = "SELECT p FROM Product p WHERE p.name LIKE %:name% ORDER BY p.name")
+    List<Product> getProductsByNameOrder(@Param(value = "name") String name);
 }
